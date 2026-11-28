@@ -821,9 +821,23 @@ public class Tests {
 		return (arr == null) ? 1 : 0;
 	}
 
-	public static int test_1_marshal_array_delegate_no_marshal_directive () {
+	public static int test_1_marshal_array_delegate_no_marshal_directive_null () {
 		try {
 			return mono_test_marshal_array_delegate4_2 (null, 0, new ArrayDelegate4_2 (array_delegate4_2));
+		}
+		catch (MarshalDirectiveException) {
+			return 0;
+		}
+	}
+
+	public static int array_delegate4_2_2 (int i, string j, string[] arr) {
+		return (arr != null && arr.Length == 1 && arr[0].CompareTo("ABC") == 0) ? 1 : 0;
+	}
+
+	public static int test_1_marshal_array_delegate_no_marshal_directive_string () {
+		try {
+			string[] arr = new string [] { "ABC", "DEF" };
+			return mono_test_marshal_array_delegate4_2 (arr, 0, new ArrayDelegate4_2 (array_delegate4_2_2));
 		}
 		catch (MarshalDirectiveException) {
 			return 0;
